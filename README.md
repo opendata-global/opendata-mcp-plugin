@@ -1,0 +1,33 @@
+# opendata.global
+
+Open data for AI assistants, joined into one answer. London is the first region.
+
+Ask where a film is showing tonight, what's on this weekend, or for a gym, pool, class or halal restaurant near you, and get live journeys there and back. You can also look up a UK company. For example: "I'm at Old Street, find me a film in Brixton tonight and the train home."
+
+## What it includes
+
+- A connection to the public, read-only MCP server at `https://mcp.opendata.global/mcp`. It needs no account or key.
+- Skills for London cinema showtimes, London events, National Rail trains, and planning an outing that combines an activity with travel.
+
+## Install
+
+- **Any assistant that takes an MCP server:** add `https://mcp.opendata.global/mcp` as a remote (streamable HTTP) server with no sign-in.
+- **Claude Code:** run `/plugin marketplace add opendata-global/opendata-mcp-plugin`, then `/plugin install opendata-global@opendata-global`.
+
+There is nothing to configure. [TOOLS.md](TOOLS.md) describes every tool and its inputs.
+
+## Good to know
+
+- It covers London only for now, except National Rail departures, which cover every station in Great Britain, and company lookup, which covers the whole UK.
+- Company lookup has live companies only, and no owners or directors.
+- It does not sell tickets or take bookings. Answers link to the venue's or ticket seller's own page.
+- Halal listings come from open data and are not certification.
+- Cinema times are a stored copy, refreshed regularly. Transport is live. Check before you travel.
+
+Data comes from Clusterflick (CC BY 4.0), TfL Open Data, National Rail, Overture Maps, OpenActive, the Food Standards Agency, Skiddle and Companies House (Open Government Licence v3.0). opendata.global is not affiliated with or endorsed by TfL, National Rail or Rail Delivery Group.
+
+The MIT licence covers the files in this repository. The data the server returns stays under each provider's own terms.
+
+[Support](https://opendata.global/support) · [Privacy policy](https://opendata.global/privacy) · [Terms](https://opendata.global/terms)
+
+This repository is generated. Changes made here are overwritten by the next release, so please report problems through [support](https://opendata.global/support).

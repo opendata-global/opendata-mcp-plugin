@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "opendata-global": {
+      "type": "http",
+      "url": "https://mcp.opendata.global/mcp"
+    }
+  }
+}

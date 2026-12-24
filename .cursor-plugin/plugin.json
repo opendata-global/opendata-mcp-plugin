@@ -1,0 +1,37 @@
+{
+  "name": "opendata-global",
+  "version": "2.3.3",
+  "description": "Open data for AI assistants, London first. Plan a night out in London: cinema showtimes, gigs, theatre and comedy, sport and fitness venues, halal food, live TfL journeys and live National Rail trains, combined into one answer. Read-only, no account needed.",
+  "author": {
+    "name": "opendata.global"
+  },
+  "homepage": "https://mcp.opendata.global/",
+  "license": "MIT",
+  "keywords": [
+    "london",
+    "cinema",
+    "films",
+    "showtimes",
+    "events",
+    "gigs",
+    "theatre",
+    "comedy",
+    "whats on",
+    "gyms",
+    "yoga",
+    "swimming",
+    "sport",
+    "fitness",
+    "halal",
+    "restaurants",
+    "tfl",
+    "tube",
+    "trains",
+    "national rail",
+    "train times",
+    "journey planner",
+    "transport",
+    "things to do"
+  ],
+  "logo": "assets/logo.png"
+}

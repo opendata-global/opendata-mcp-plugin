@@ -1,0 +1,278 @@
+# Tools
+
+The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 21 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
+
+- **Output:** a text answer with its sources and when the data was last updated. Most tools also return the same data in a structured form, and some show a board.
+- **Errors:** a tool that cannot answer returns `isError: true` with a sentence saying why. Try live data again after a short wait.
+- **Rate limits:** requests are limited per minute for each IP address. Past the limit the server returns HTTP 429 with `Retry-After`.
+
+## Search films (`search_films`)
+
+**Read.** Changes nothing.
+
+Use this when the user names a film and you need its exact title or whether London cinemas are showing it. Films only: for musicals, plays and other stage shows use search_events. Resolves the title against the stored Clusterflick London snapshot. Returns the title, certificate, runtime when Clusterflick has it, and whether the film is showing in the stored window.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `query` | string | yes | Film title or fragment, for example Avengers: Doomsday. |
+| `includeOtherVenues` | boolean | no | Include pubs, galleries and other non-cinema Clusterflick venues. Default false. |
+
+## Find cinemas (`search_cinemas`)
+
+**Read.** Changes nothing.
+
+Use this when the user asks which cinemas are in or near a London neighbourhood, station, landmark or postcode (for example cinemas near Brixton, in Soho or around SE1), or looks up a cinema or chain by name. For a place it lists the nearest cinemas within 5 km, closest first, with distance, chain, address, website and how many films each still has on today. For a name or chain it lists matching cinemas. Uses the stored Clusterflick London snapshot; London only.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `query` | string | yes | A London place or postcode (Brixton, King's Cross, SE1), or a cinema or chain name (Prince Charles Cinema, Curzon). |
+| `includeOtherVenues` | boolean | no | Include pubs, galleries and other non-cinema Clusterflick venues. Default false. |
+
+## Film showtimes (`film_showtimes`)
+
+**Read.** Changes nothing.
+
+Use this when the user asks where or when a film is showing at London cinemas. Films only: do not use it for musicals, plays, concerts or other live shows (Hamilton, The Lion King on stage); use search_events for those. Gives showtimes for one film on a date from the stored Clusterflick London snapshot. Optional area, chain and period filters: morning, afternoon, evening or all. Returns cinema booking links. Data is a stored snapshot, not a live cinema refresh.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `film` | string | yes | Film title, for example Avengers: Doomsday. |
+| `date` | string | no | London date as YYYY-MM-DD. Defaults to today in Europe/London. |
+| `area` | string | no | Optional London area: a neighbourhood or landmark (Islington, King's Cross, Soho), a postcode district (N1, WC2, SW1A), or central London / West End / the City. Neighbourhoods include cinemas within about 1 km. |
+| `chain` | string | no | Optional chain filter, for example Odeon or Vue. |
+| `period` | string | no | Optional time of day. One of: morning, afternoon, evening, all. |
+| `includeOtherVenues` | boolean | no | Include non-cinema Clusterflick venues. Default false. |
+
+## Cinema schedule (`cinema_schedule`)
+
+**Read.** Changes nothing.
+
+Use this when the user asks what is on at a particular London cinema. For theatres and other live venues use search_events. Gives one cinema's programme for a date from the stored Clusterflick London snapshot. Optional period filter: morning, afternoon, evening or all. Returns screening booking links. Data is a stored snapshot, not a live cinema refresh.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `cinema` | string | yes | Cinema name, for example ODEON Luxe Haymarket. |
+| `date` | string | no | London date as YYYY-MM-DD. Defaults to today in Europe/London. |
+| `period` | string | no | Optional time of day. One of: morning, afternoon, evening, all. |
+| `includeOtherVenues` | boolean | no | Include non-cinema Clusterflick venues. Default false. |
+
+## Find sport and fitness venues (`search_sports_venues`)
+
+**Read.** Changes nothing.
+
+Use this when the user asks for gyms, yoga or pilates studios, swimming pools, leisure centres, tennis or padel courts, climbing walls, martial arts or dance studios and other sport and fitness venues in London. Give a place (postcode such as E2 or SW9 0AB, or a neighbourhood such as Brixton) to list the nearest venues, closest first, with distance. Filter by activity, venue name, chain (PureGym, Better, Third Space) or booking system (Mindbody, Glofox). London only.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `near` | string | no | A London postcode, postcode district or neighbourhood, for example Shoreditch, E2 or SW9 0AB. |
+| `activity` | string | no | Optional activity, for example gym, yoga, pilates, swimming, tennis, padel, climbing, boxing. |
+| `name` | string | no | Optional venue name or part of it. |
+| `chain` | string | no | Optional chain, for example PureGym, The Gym Group, Better, Everyone Active. |
+| `bookingSystem` | string | no | Optional booking system, for example Mindbody, Glofox, TeamUp, ClubSpark. |
+| `radiusKm` | number | no | Search radius around the place in km. Default 2, maximum 10. |
+| `limit` | integer | no | How many venues to return. Default 10, maximum 25. |
+
+## Find class and session times (`sports_sessions`)
+
+**Read.** Changes nothing.
+
+Use this when the user wants a class, swim, court or pitch at a time: "a yoga class near Brixton tonight", "badminton courts free Saturday morning", "swimming at Brixton Rec after 6". Lists upcoming sessions soonest first with start and end time, price, spaces left, the venue's postcode and a booking link, for the next 14 days. Give a place (postcode or neighbourhood) or a venue (id or name from search_sports_venues), plus optional activity, date and time window. Covers venues that publish through OpenActive, mostly leisure centres and council venues. When none does (most padel courts and private clubs), it names the nearest venues to book with directly. London only.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `near` | string | no | A London postcode, postcode district or neighbourhood, for example Brixton, SE1 or E2 0AB. |
+| `venue` | string | no | A venue id from search_sports_venues, or a venue name. Use instead of near. |
+| `activity` | string | no | Optional activity or class, for example yoga, swimming, spin, badminton, pilates, football. |
+| `date` | string | no | Date as YYYY-MM-DD in London. Default today. |
+| `after` | string | no | Optional earliest start, HH:MM London time, for example 18:00. |
+| `before` | string | no | Optional latest start, HH:MM London time. |
+| `kind` | string | no | class for led sessions, facility for court, pitch, lane or hall bookings. Default any. One of: class, facility, any. |
+| `includeFull` | boolean | no | Include sessions with no spaces left. Default false. |
+| `radiusKm` | number | no | Search radius around the place in km. Default 3, maximum 10. |
+| `limit` | integer | no | How many sessions to return. Default 15, maximum 40. |
+
+## Sport venue details (`sports_venue_details`)
+
+**Read.** Changes nothing.
+
+Details for one London sport or fitness venue: categories, address postcode, phone, website, chain, the booking systems it uses and which open data sources list it. Pass the id from search_sports_venues, or a venue name.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `venue` | string | yes | Venue id from search_sports_venues, or the venue's name. |
+
+## Find halal food (`search_halal_places`)
+
+**Read.** Changes nothing.
+
+Use this when the user asks for halal restaurants, takeaways, caterers, butchers or grocers in London. Give a place (postcode such as E1 or E1 6AN, or a neighbourhood such as Whitechapel) to list the nearest, closest first, with distance and FSA hygiene rating. kind: eat (restaurants, takeaways, caterers; default), shop (butchers, grocers, supermarkets) or any. Each result says which source calls it halal; this is not certification. London only.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `near` | string | no | A London postcode, postcode district or neighbourhood, for example Whitechapel, E1 or E1 6AN. |
+| `kind` | string | no | eat (default), shop or any. One of: eat, shop, any. |
+| `name` | string | no | Optional name or part of it, for example Tayyab or Shahs Halal Food. Apostrophes are optional. |
+| `radiusKm` | number | no | Search radius in km. Default 2, maximum 10. |
+| `limit` | integer | no | How many places to return. Default 10, maximum 25. |
+
+## Halal place details (`halal_place_details`)
+
+**Read.** Changes nothing.
+
+One London halal food place: address, type, FSA hygiene rating and date, website, and each source's halal claim with its reason. Pass the id from search_halal_places, or a name.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `place` | string | yes | Place id from search_halal_places, or its name. |
+
+## London line status (`line_status`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks if a London Tube, Elizabeth line, DLR, Overground or tram line is running, about delays, closures, strikes or engineering works, or whether a National Rail operator such as Southern, Thameslink, Southeastern, South Western Railway or c2c has problems (name it in lines). Returns TfL's live status for each line or operator with the reason for any disruption. Leave lines empty for all TfL lines. For delays to particular trains or at a National Rail station use rail_departures. Give date for a later day (Christmas Day, this weekend) to get the closures TfL has planned. Live TfL data.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `lines` | string | no | Optional line or train operator names, comma separated, for example Central, Elizabeth line or Southern. |
+| `date` | string | no | Optional date YYYY-MM-DD for planned closures on a later day. Default now. |
+
+## Next trains at a station (`next_arrivals`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks when the next train is, or for live departures at a London Tube, Elizabeth line, DLR, Overground or tram station. Returns live countdowns grouped by line and platform with destinations. Live TfL data, not a timetable. For National Rail trains (Southern, Thameslink, Southeastern and other operators, or stations outside London) use rail_departures.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `station` | string | yes | Station name, for example Old Street, King's Cross St. Pancras or Canary Wharf. |
+| `line` | string | no | Optional line to filter by, for example Northern. |
+| `limit` | integer | no | Trains per platform. Default 3, maximum 6. |
+
+## Plan a London journey (`plan_journey`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks how to get from one place in London to another by public transport, or how long it takes. Accepts station names, postcodes or 'lat,lon'. Returns up to three live options with times, lines, changes, walking and pay-as-you-go fare, including current disruptions. Optional time (HH:MM) with timeIs departing or arriving, and date (YYYY-MM-DD). With timeIs arriving it says whether the user can still make it and when to leave (use it for 'will I make the 9pm film'). modes limits the journey, for example 'bus' for 'which bus should I take'; bus legs leaving within 30 minutes include live countdowns at the boarding stop, and opendata.global's estimate of the arrival on that bus. Times are TfL's plan: when an estimate is given, tell the user that instead. If the answer says a place name covers several stations, tell the user which was used.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `from` | string | yes | Start: a station, postcode or 'lat,lon'. |
+| `to` | string | yes | Destination: a station, postcode or 'lat,lon'. |
+| `time` | string | no | Optional London time HH:MM. |
+| `timeIs` | string | no | Whether time is when to leave (default) or arrive. One of: departing, arriving. |
+| `date` | string | no | Optional date YYYY-MM-DD. Default today. |
+| `modes` | string | no | Optional modes to use, comma separated: bus, tube, dlr, overground, elizabeth line, tram, rail. Default all. |
+
+## How busy is a station (`station_crowding`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks how busy or crowded a London Tube station is, whether it is quiet, or the best time to travel to avoid crowds. Returns live busyness compared with the usual for this time, the usual morning and evening peaks, and the quietest and busiest times in the next 3 hours. Optional day (Mon to Sun) for the typical pattern on another day. Live TfL crowding data; Tube stations only.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `station` | string | yes | Station name, for example Bank or Oxford Circus. |
+| `day` | string | no | Optional weekday, for example Fri, for the usual pattern that day. |
+
+## Lift outages and step-free access (`lift_outages`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks about step-free access, wheelchair access, lifts out of service, or travelling with a buggy or luggage at a London station. Returns live lift outages from TfL with the step-free alternative. Give a station to check one, or leave it empty for the whole network.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `station` | string | no | Optional station name, for example Liverpool Street. |
+
+## Live London bus arrivals (`bus_arrivals`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks when the next bus is, about bus times or countdowns, or which buses stop near a place in London. Give the stop name on the flag, a street, postcode, station or area, a stop's NaPTAN id from an earlier answer, or 'lat,lon'. If the route does not stop there, the answer says so and gives that route's nearest stops. Returns each matching stop (letter, direction, routes) with live countdowns, and shows them on a map. Optional route filters to one bus route. Live TfL data, not a timetable.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `stop` | string | yes | Bus stop name, street, postcode, station or area, a NaPTAN id such as 490004889E, or 'lat,lon'. |
+| `route` | string | no | Optional bus route, for example 38 or N29. |
+| `limit` | integer | no | Buses per stop. Default 4, maximum 8. |
+| `stops` | integer | no | How many stops to show. Default 6, maximum 10. |
+
+## Santander Cycles near a place (`bike_availability`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks for a Santander Cycles (Boris bike) docking station, how many bikes or e-bikes are free, or where to dock. Search by docking station, street or area name. Live TfL data.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `near` | string | yes | Docking station, street or area name, for example Waterloo or Hoxton. |
+| `limit` | integer | no | How many docks to list. Default 8, maximum 20. |
+
+## London events and what's on (`search_events`)
+
+**Read.** Changes nothing.
+
+Use this when the user asks what's on in London, or for dates, times, prices or tickets for a live show by name, including West End musicals and plays such as Hamilton or The Lion King (put the name in keyword and set days to 14 or more). Also for gigs, concerts, theatre, comedy, club nights, festivals, exhibitions, family days out, Christmas or seasonal events, food and drink events, workshops, or things to do on a date or this weekend. For films at cinemas use film_showtimes instead. Returns events with date, time, venue, postcode, price and the ticket link, from Skiddle listings. near is a London area, station or 'lat,lon' (default central London); date is the first day (YYYY-MM-DD, default today) and days how many days to cover (for 'this weekend' give Saturday's date and days 2). Listings are ticketed events, so many free events are missing.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `near` | string | no | Optional London area, station, postcode district or 'lat,lon', for example Soho, Brixton, King's Cross or SE1. Default central London. |
+| `date` | string | no | Optional first day, YYYY-MM-DD in London. Default today. |
+| `days` | integer | no | How many days from date to cover. Default 1, maximum 31. |
+| `category` | string | no | Optional kind of event. One of: music, nightlife, theatre, comedy, arts, family, sport, festivals, seasonal, food, experiences, workshops. |
+| `keyword` | string | no | Optional words to match, for example an artist, show, 'christmas market' or 'jazz'. |
+| `radiusMiles` | number | no | Optional search radius in miles. Default 2 around a place, 10 for all of London; maximum 20. |
+| `limit` | integer | no | Events to list. Default 10, maximum 25. |
+
+## Plan a London outing (`plan_outing`)
+
+**Read.** Changes nothing.
+
+Use this first when the user wants a plan with more than one part: something to do plus getting there, getting home or halal food. For example 'a film in Brixton tonight from Old Street, halal food first, home by 11'. One call replaces separate searches for films, events, classes, food and journeys: it compares everything on that day, checks live travel both ways, and returns one timed plan with booking links and up to two alternatives. Pass every constraint the user gave. Its answer is complete, so do not check it again with other tools unless the user asks for something it does not cover. For a single fact (showtimes, one journey, line status) use the specific tool.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `activity` | string | no | film, event (gig, theatre, comedy), class (yoga, spin, swim) or any (films and events, the default). One of: film, event, class, any. |
+| `what` | string | no | Optional film title, show, artist, kind of event such as comedy, or kind of class such as yoga. |
+| `area` | string | no | Where the outing should be: a London neighbourhood, station or postcode district. Default near from. |
+| `from` | string | no | Where the user starts: a station, area or postcode district. Do not ask for a home address. |
+| `home` | string | no | Where they go afterwards. Default the same as from. |
+| `date` | string | no | YYYY-MM-DD in London. Default today. |
+| `freeFrom` | string | no | Earliest HH:MM they can set off, for example when work ends. |
+| `startAfter` | string | no | Earliest HH:MM the film, event or class may start. For 'evening' use 17:00. |
+| `startBefore` | string | no | Latest HH:MM it may start. |
+| `homeBy` | string | no | Latest HH:MM they must be home. |
+| `halalFood` | string | no | Add a halal meal before or after. Only halal places are covered; leave out for other food. One of: before, after. |
+
+## Live National Rail departures (`rail_departures`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks when the next train is from a National Rail station, which platform, whether a train is delayed or cancelled, or for trains from one station to another (for example Clapham Junction to Brighton, or London Bridge to Gatwick Airport). Give a station name or its three-letter code; to limits the board to trains that stop at that station and adds the fastest one. Returns live departures with platform, expected time, delay or cancellation reasons, arrival time at the destination and current disruption, for the next two hours. Every departure says when it was last updated (lastUpdated, ageSeconds, freshness: fresh or stale). Live National Rail data, not a timetable. For Tube stations use next_arrivals.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `station` | string | yes | Departure station name or CRS code, for example Clapham Junction, London Victoria or CLJ. |
+| `to` | string | no | Optional destination station name or CRS code, for example Brighton or BTN. |
+| `limit` | integer | no | How many departures. Default 8, maximum 15. |
+
+## One train's stops and times (`rail_service`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks where a particular train stops, when it gets to a station, or how late it is running along the way. Give the serviceId from rail_departures. Returns every calling point with scheduled, expected or actual times, the platform and any delay or cancellation reason. Every stop says when it was last updated (lastUpdated, ageSeconds, freshness). Service ids expire once the train has run. Live National Rail data.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `serviceId` | string | yes | serviceId of a train from a rail_departures answer. |
+
+## Look up a UK company (`company_lookup`)
+
+**Read.** Changes nothing.
+
+Use this when the user asks whether a UK company exists, its company number, status (active, in liquidation, being struck off), age or the town of its registered office. Give a company name or number. Set about only when the user asks for that detail: business (type and line of business), filings (when accounts are due, and if overdue), charges (secured debts) or previous_names. Names match from the start, including previous names. Every answer says when the data was last updated. It has live companies only, not dissolved ones, and no people: no owners or directors.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `company` | string | yes | Company name or number, for example Greggs plc or 00502851. |
+| `about` | string | no | One extra detail to add. Leave out unless asked for. One of: business, filings, charges, previous_names. |
