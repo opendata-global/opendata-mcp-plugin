@@ -1,6 +1,6 @@
 # Tools
 
-The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 22 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
+The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 23 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
 
 - **Output:** a text answer with its sources and when the data was last updated. Most tools also return the same data in a structured form, and some show a board.
 - **Errors:** a tool that cannot answer returns `isError: true` with a sentence saying why. Try live data again after a short wait.
@@ -55,6 +55,26 @@ Use this when the user asks what is on at a particular London cinema. For theatr
 | `date` | string | no | London date as YYYY-MM-DD. Defaults to today in Europe/London. |
 | `period` | string | no | Optional time of day. One of: morning, afternoon, evening, all. |
 | `includeOtherVenues` | boolean | no | Include non-cinema Clusterflick venues. Default false. |
+
+## Special screenings (`special_screenings`)
+
+**Read.** Changes nothing.
+
+Use this when the user asks for film screenings by what makes them special rather than by one film or cinema: Q&As and director talks, previews and premieres, live scores, formats such as 35mm, 70mm, IMAX or 3D, or accessible screenings (captioned, relaxed, audio described, baby friendly). Searches every film and London venue in the stored Clusterflick London snapshot, for the next 7 days unless dates are given, and returns each screening's venue, time, named guests and booking link. With no filters it lists every Q&A, talk, premiere, preview and live score. Data is a stored snapshot, not a live cinema refresh.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `occasions` | string | no | One or more, separated by commas; any of them matches: q&a, intro, in conversation, panel, guest appearance, guests, live score, premiere, preview. "guests" is every kind of talk or appearance. |
+| `formats` | string | no | One or more, separated by commas; any of them matches: film, 70mm, imax 70mm, 35mm, 16mm, imax, 4dx, screenx, dolby cinema, 3d, vhs, laserdisc, nitrate. "film" is any film print. |
+| `access` | string | no | One or more, separated by commas; a screening must have all of them: audio description, captioned, subtitled, relaxed, baby friendly, dog friendly. "captioned" is for deaf and hard of hearing people; "subtitled" is usually a translation from another language. |
+| `guest` | string | no | Someone appearing in person: a full name or a surname. |
+| `film` | string | no | Only this film: its title or words from it. |
+| `date` | string | no | First London date as YYYY-MM-DD. Alone, it searches that day only. Defaults to today. |
+| `dateTo` | string | no | Last London date as YYYY-MM-DD. Defaults to 6 days from today when no date is given. |
+| `area` | string | no | Optional London area: a neighbourhood or landmark, a postcode district (N1, WC2), or central London / West End / the City. |
+| `chain` | string | no | Optional chain or cinema name, for example Curzon or BFI. |
+| `period` | string | no | Optional time of day. One of: morning, afternoon, evening, all. |
+| `cinemasOnly` | boolean | no | Leave out arts centres, pubs, galleries and other venues that are not cinemas. Default false. |
 
 ## Find sport and fitness venues (`search_sports_venues`)
 

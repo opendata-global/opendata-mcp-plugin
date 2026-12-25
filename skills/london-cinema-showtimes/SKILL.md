@@ -1,6 +1,6 @@
 ---
 name: london-cinema-showtimes
-description: How to answer questions about films and screenings at London cinemas with the London Cinema tools (search_films, search_cinemas, film_showtimes, cinema_schedule). Use when someone asks what is on, where or when a film is showing, which cinemas are near a London place, what a London cinema is screening, or for screenings with accessibility needs such as subtitles or audio description. Covers choosing the tool, filling in dates, areas, chains and times of day, reading the results, and the limits of the data.
+description: How to answer questions about films and screenings at London cinemas with the London Cinema tools (search_films, search_cinemas, film_showtimes, cinema_schedule, special_screenings). Use when someone asks what is on, where or when a film is showing, which cinemas are near a London place, what a London cinema is screening, or for screenings with accessibility needs such as subtitles or audio description. Covers choosing the tool, filling in dates, areas, chains and times of day, reading the results, and the limits of the data.
 ---
 
 # London cinema showtimes
@@ -13,6 +13,7 @@ The London Cinema tools answer from a stored copy of London cinema listings publ
 |---|---|
 | Where and when one film is showing | `film_showtimes` |
 | Everything on at one cinema | `cinema_schedule` |
+| Q&As, talks, previews, premieres, live scores, 35mm, 70mm, IMAX, or captioned, relaxed and other accessible screenings, across all films and venues | `special_screenings` |
 | To check a film title, or which films match a vague name | `search_films` |
 | Cinemas near a place or postcode (nearest first, with distance and films still on today), or a cinema's address or chain | `search_cinemas` |
 
@@ -36,6 +37,8 @@ Words like "near" and "London" are ignored, so `near Islington, London` works. `
 
 If the `message` says no venue matched the area, try a nearby neighbourhood or a postcode district instead. A neighbourhood with no cinema of its own, for example a residential street name, will not match.
 
+**Special screenings.** `special_screenings` takes `occasions`, `formats` and `access`, each a comma-separated list. Any occasion or format listed matches, but a screening must have every `access` feature listed. `captioned` is for deaf and hard of hearing people; `subtitled` is usually a translation from another language, so do not swap them. It searches the next 7 days unless you give `date` or `dateTo`, and includes arts centres and other venues.
+
 **Chain.** `chain` matches the chain or venue name, for example `Odeon`, `Vue`, `Cineworld`, `Picturehouse`, `Everyman` or `Curzon`.
 
 **Other venues.** By default the tools only include cinemas, community cinemas and screening rooms. Set `includeOtherVenues: true` only when someone asks about pubs, galleries, clubs or other places that hold screenings, or when a known screening seems to be missing.
@@ -48,6 +51,7 @@ If the `message` says no venue matched the area, try a nearby neighbourhood or a
 - Each showtime has `start` (24-hour London time), and may have `screen`, `soldOut`, `bookingUrl`, `formatLabels` and `accessibilityLabels`.
 - `formatLabels` are presentation formats, such as `IMAX`, `35mm`, `70mm`, `3D`, `4DX`, `ScreenX` or `Dolby Cinema`.
 - `accessibilityLabels` are `Audio description`, `Subtitled`, `Hard of hearing`, `Relaxed`, `Baby friendly` and `Dog friendly`. Only mention them when the cinema lists them. If a screening has none, that does not mean it is inaccessible.
+- `occasionLabels` are events at that screening, such as `Q&A with Robert Petit`, `UK premiere` or `Preview`.
 - `soldOut: true` means the listing showed it as sold out. Say so, and do not suggest booking it.
 - `message` explains an empty result, such as no film matching or no screenings on that date.
 - `stale: true` means the stored listings are more than 18 hours old. Tell the person that times may have changed.
@@ -68,6 +72,8 @@ Only showtimes that have not started yet are returned.
 
 ## Examples
 
+- "Any director Q&As this week?" Call `special_screenings` with `occasions: "q&a"`.
+- "Relaxed screenings near Brixton on Saturday?" Call `special_screenings` with `access: "relaxed"`, `area: "Brixton"` and Saturday's `date`.
 - "Where can I see Dune: Part Three in IMAX this weekend?" Call `film_showtimes` for Saturday, then Sunday. Pick out showtimes whose `formatLabels` include `IMAX`.
 - "Anything with subtitles at the Ritzy tonight?" Call `cinema_schedule` with `cinema: "Ritzy"` and `period: "evening"`. List showtimes whose `accessibilityLabels` include `Subtitled`.
 - "What's a good cinema near Brixton?" Call `search_cinemas` with `Brixton`, then offer to show what's on at one of them.
