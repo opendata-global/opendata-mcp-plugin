@@ -10,11 +10,11 @@ The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 22 tools
 
 **Read.** Changes nothing.
 
-Use this when the user names a film and you need its exact title or whether London cinemas are showing it. Films only: for musicals, plays and other stage shows use search_events. Resolves the title against the stored Clusterflick London snapshot. Returns the title, certificate, runtime when Clusterflick has it, and whether the film is showing in the stored window.
+Use this when the user names a film and you need its exact title or whether London cinemas are showing it, or asks for a kind of film such as horror. Films only: for musicals, plays and other stage shows use search_events. Resolves the title against the stored Clusterflick London snapshot. Returns the title, certificate, runtime when Clusterflick has it, genres, and whether the film is showing in the stored window.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
-| `query` | string | yes | Film title or fragment, for example Avengers: Doomsday. |
+| `query` | string | yes | Film title or fragment, for example Avengers: Doomsday, or a genre, for example horror or for kids. |
 | `includeOtherVenues` | boolean | no | Include pubs, galleries and other non-cinema Clusterflick venues. Default false. |
 
 ## Find cinemas (`search_cinemas`)
@@ -246,7 +246,7 @@ Use this first when the user wants a plan with more than one part: something to 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
 | `activity` | string | no | film, event (gig, theatre, comedy), class (yoga, spin, swim) or any (films and events, the default). One of: film, event, class, any. |
-| `what` | string | no | Optional film title, show, artist, kind of event such as comedy, or kind of class such as yoga. |
+| `what` | string | no | Optional film title, show, artist, kind of event or kind of class, in the user's own words: comedy, something festive, jazz, a horror film, spin, for kids. |
 | `area` | string | no | Where the outing should be: a London neighbourhood, station or postcode district. Default near from. |
 | `from` | string | no | Where the user starts: a station, area or postcode district. Do not ask for a home address. |
 | `home` | string | no | Where they go afterwards. Default the same as from. |
