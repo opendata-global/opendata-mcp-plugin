@@ -2,7 +2,7 @@
 
 Open data for AI assistants, joined into one answer. London is the first region.
 
-Ask where a film is showing tonight, what's on this weekend, or for a gym, pool, class or halal restaurant near you, and get live journeys there and back. You can also look up a UK company. For example: "I'm at Old Street, find me a film in Brixton tonight and the train home."
+Ask where a film is showing tonight, what's on this weekend, or for a gym, pool, class or halal restaurant near you, and get live journeys there and back. You can also count UK companies by town and industry. For example: "I'm at Old Street, find me a film in Brixton tonight and the train home."
 
 ## What it includes
 
@@ -18,8 +18,8 @@ There is nothing to configure. [TOOLS.md](TOOLS.md) describes every tool and its
 
 ## Good to know
 
-- It covers London only for now, except National Rail departures, which cover every station in Great Britain, and company lookup, which covers the whole UK.
-- Company lookup has live companies only, and no owners or directors.
+- It covers London only for now, except National Rail departures, which cover every station in Great Britain, and company counts, which cover the whole UK.
+- Company counts are totals and never name a company. They cover companies still on the register, by the town of the registered office.
 - It does not sell tickets or take bookings. Answers link to the venue's or ticket seller's own page.
 - Halal listings come from open data and are not certification.
 - Cinema times are a stored copy, refreshed regularly. Transport is live. Check before you travel.

@@ -266,13 +266,16 @@ Use this when the user asks where a particular train stops, when it gets to a st
 |---|---|---|---|
 | `serviceId` | string | yes | serviceId of a train from a rail_departures answer. |
 
-## Look up a UK company (`company_lookup`)
+## Count UK companies by town and industry (`company_counts`)
 
 **Read.** Changes nothing.
 
-Use this when the user asks whether a UK company exists, its company number, status (active, in liquidation, being struck off), age or the town of its registered office. Give a company name or number. Set about only when the user asks for that detail: business (type and line of business), filings (when accounts are due, and if overdue), charges (secured debts) or previous_names. Names match from the start, including previous names. Every answer says when the data was last updated. It has live companies only, not dissolved ones, and no people: no owners or directors.
+Use this when the user asks how many companies there are, opened, closed or are insolvent, in a town, an industry or the whole UK, or which towns or industries have the most. For example: how many restaurants opened in Leeds this year, which towns have the most new software companies, how many construction companies in Bristol are in administration. One call answers it from the whole register. It gives totals only and never names a company. Closures are known only from when we began recording them, and the answer says when that was.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
-| `company` | string | yes | Company name or number, for example Greggs plc or 00502851. |
-| `about` | string | no | One extra detail to add. Leave out unless asked for. One of: business, filings, charges, previous_names. |
+| `what` | string | no | registered: on the register now (default). opened: set up in the period. closed: left the register in the period, with openings alongside. insolvent: in liquidation, administration or similar now, or since the period began if period is given. One of: registered, opened, closed, insolvent. |
+| `town` | string | no | Postal town of the registered office, for example Leeds. Leave out for the whole UK. |
+| `industry` | string | no | An everyday word (restaurants, construction, software, pubs) or UK SIC 2007 codes, whole or the first digits, separated by commas (56101,56102 or 43). |
+| `period` | string | no | For opened (default this_year) and closed (default this_month). One of: last_7_days, last_30_days, this_month, this_year, last_12_months. |
+| `rankBy` | string | no | Also list the top 10 towns or industries. One of: town, industry. |
