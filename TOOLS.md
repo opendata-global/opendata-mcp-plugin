@@ -152,12 +152,12 @@ Use this when the user asks when the next train is, or for live departures at a 
 
 **Read.** Changes nothing. Live data, so the same call can give a different answer later.
 
-Use this when the user asks how to get from one place in London to another by public transport, or how long it takes. Accepts station names, postcodes or 'lat,lon'. Returns up to three live options with times, lines, changes, walking and pay-as-you-go fare, including current disruptions. Optional time (HH:MM) with timeIs departing or arriving, and date (YYYY-MM-DD). With timeIs arriving it says whether the user can still make it and when to leave (use it for 'will I make the 9pm film'). modes limits the journey, for example 'bus' for 'which bus should I take'; bus legs leaving within 30 minutes include live countdowns at the boarding stop, and opendata.global's estimate of the arrival on that bus. Times are TfL's plan: when an estimate is given, tell the user that instead. If the answer says a place name covers several stations, tell the user which was used.
+Use this when the user asks how to get from one place in London to another by public transport, or how long it takes. Accepts station names, areas such as Soho, landmarks, postcodes or 'lat,lon'. Returns up to three live options with times, lines, changes, walking and pay-as-you-go fare, including current disruptions. Optional time (HH:MM) with timeIs departing or arriving, and date (YYYY-MM-DD). With timeIs arriving it says whether the user can still make it and when to leave (use it for 'will I make the 9pm film'). modes limits the journey, for example 'bus' for 'which bus should I take'; bus legs leaving within 30 minutes include live countdowns at the boarding stop, and opendata.global's estimate of the arrival on that bus. Times are TfL's plan: when an estimate is given, tell the user that instead. A vague place name gets the best match, and the answer lists the other places it could be with coordinates: pick another if it fits the question better, and tell the user which was used.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
-| `from` | string | yes | Start: a station, postcode or 'lat,lon'. |
-| `to` | string | yes | Destination: a station, postcode or 'lat,lon'. |
+| `from` | string | yes | Start: a station, area, landmark, postcode or 'lat,lon'. |
+| `to` | string | yes | Destination: a station, area, landmark, postcode or 'lat,lon'. |
 | `time` | string | no | Optional London time HH:MM. |
 | `timeIs` | string | no | Whether time is when to leave (default) or arrive. One of: departing, arriving. |
 | `date` | string | no | Optional date YYYY-MM-DD. Default today. |
