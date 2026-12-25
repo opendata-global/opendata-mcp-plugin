@@ -1,6 +1,6 @@
 # Tools
 
-The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 21 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
+The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 22 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
 
 - **Output:** a text answer with its sources and when the data was last updated. Most tools also return the same data in a structured form, and some show a board.
 - **Errors:** a tool that cannot answer returns `isError: true` with a sentence saying why. Try live data again after a short wait.
@@ -183,6 +183,19 @@ Use this when the user asks about step-free access, wheelchair access, lifts out
 | Input | Type | Required | Meaning |
 |---|---|---|---|
 | `station` | string | no | Optional station name, for example Liverpool Street. |
+
+## Past London line disruptions (`disruption_history`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks about past problems on London Tube, Elizabeth line, DLR, Overground or tram lines: when a line was last disrupted, what happened on a past day, how often a line has delays, how long they last, or which line is most or least reliable. Also for how long a station's lift has been out or how often it breaks. Give line, or station for its lifts, or neither to compare every line. Answers come from opendata.global's own recording of TfL's status, checked every minute, and say when recording began: tell the user that. For what is happening now use line_status or lift_outages.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `line` | string | no | Optional line name, for example Central, or several separated by commas. Leave out to compare all lines. |
+| `station` | string | no | Optional station name, for its lift outages, for example Green Park. |
+| `date` | string | no | Optional past date YYYY-MM-DD, for what happened that day. |
+| `days` | integer | no | How far back to count. Default 28. One of: 7, 28, 90. |
 
 ## Live London bus arrivals (`bus_arrivals`)
 
