@@ -305,7 +305,7 @@ Use this when the user wants a plan with more than one part: something to do plu
 
 **Read.** Changes nothing. Live data, so the same call can give a different answer later.
 
-Use this when the user asks when the next train is from a National Rail station, which platform, whether a train is delayed or cancelled, or for trains from one station to another (for example Clapham Junction to Brighton, or London Bridge to Gatwick Airport). Give a station name or its three-letter code; to limits the board to trains that stop at that station and adds the fastest one. Returns live departures with platform, expected time, delay or cancellation reasons, arrival time at the destination and current disruption, for the next two hours. Every departure says when it was last updated (lastUpdated, ageSeconds, freshness: fresh or stale). Live National Rail data, not a timetable. For Tube stations use next_arrivals.
+Use this when the user asks when the next train is from a National Rail station, which platform, whether a train is delayed or cancelled, or for trains from one station to another (for example Clapham Junction to Brighton, or London Bridge to Gatwick Airport). Give a station name or its three-letter code; to limits the board to trains that stop at that station and adds the fastest one. Returns live departures with platform, expected time, delay or cancellation reasons, arrival time at the destination and current disruption, for the next two hours. The answer says when it was last updated (lastUpdated, ageSeconds, freshness: fresh or stale). Live National Rail data, not a timetable. For Tube stations use next_arrivals.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
@@ -317,7 +317,7 @@ Use this when the user asks when the next train is from a National Rail station,
 
 **Read.** Changes nothing. Live data, so the same call can give a different answer later.
 
-Use this when the user asks where a particular train stops, when it gets to a station, or how late it is running along the way. Give the serviceId from rail_departures. Returns every calling point with scheduled, expected or actual times, the platform and any delay or cancellation reason. Every stop says when it was last updated (lastUpdated, ageSeconds, freshness). Service ids expire once the train has run. Live National Rail data.
+Use this when the user asks where a particular train stops, when it gets to a station, or how late it is running along the way. Give the serviceId from rail_departures. Returns every calling point with scheduled, expected or actual times, the platform and any delay or cancellation reason. The answer says when it was last updated (lastUpdated, ageSeconds, freshness). Service ids expire once the train has run. Live National Rail data.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|

@@ -24,7 +24,7 @@ For whether a train operator has problems overall (Southern, Thameslink, Southea
 - "platform not yet shown" is normal until shortly before departure at many stations; say to check the screens.
 - "replacement bus" means a rail replacement bus, often during engineering works.
 - `Disruption:` lines are National Rail's own notices for the station. Pass them on.
-- Boards come from our data bank, kept fresh by a collector. Every answer, departure and stop says when it was last updated (`lastUpdated`, `ageSeconds`, `freshness`). Most are under 2 minutes old and marked fresh. If one is marked stale, tell the user how old it is. If the answer says there is no live data right now, say so and suggest asking again in a minute: don't fill in times.
+- Boards come from our data bank, kept fresh by a collector. Every answer says when it was last updated (`lastUpdated`, `ageSeconds`, `freshness`), and that covers every train and stop in it. Most are under 2 minutes old and marked fresh. If one is marked stale, tell the user how old it is. If the answer says there is no live data right now, say so and suggest asking again in a minute: don't fill in times.
 - No trains to a destination on the board means no direct train in the next two hours. Offer `plan_journey` for a route with changes.
 
 ## Follow one train

@@ -89,6 +89,6 @@ Cinema tool → `plan_journey` (arriving) → `station_crowding` for the arrival
 
 ## Always
 
-- Every answer starts with "Last updated:" for each source it used, and every record carries `lastUpdated` and `freshness`. Live transport counts as fresh for 2 minutes, events from Skiddle for 12 hours, cinema listings for a day, venues for a week. If anything is marked stale, tell the person how old it is.
+- Every answer starts with "Last updated:" for each source it used, and whether it is fresh or stale. A record carries its own `lastUpdated` and `freshness` only when they differ from the answer's. Live transport counts as fresh for 2 minutes, events from Skiddle for 12 hours, cinema listings for a day, venues for a week. If anything is marked stale, tell the person how old it is.
 - Keep every tool's source credit and its booking links as given.
 - Nothing here books tickets, classes or tables, or buys travel: send people to the link, and tell them to confirm times before they travel.
