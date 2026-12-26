@@ -22,7 +22,7 @@ Several feeds, one endpoint. Each tool answers on its own; the value is in chain
 
 ## One call first: `plan_outing`
 
-For something to do plus travel, the trip home or halal food, use `plan_outing`. It compares the day's films, events or classes, pairs the food, checks live travel both ways and returns one timed plan with up to two alternatives. Pass every constraint the person gave (`from`, `area`, `date`, `freeFrom`, `startAfter`, `homeBy`, `halalFood`).
+For something to do plus travel, the trip home or halal food, use `plan_outing`. It compares the day's films, events or classes, pairs the food, checks live travel both ways and returns one timed plan with up to two alternatives. It also gives the forecast near the venue for the trips there and home, up to about 9 days ahead: mention it when it changes what to wear or how to travel. Pass every constraint the person gave (`from`, `area`, `date`, `freeFrom`, `startAfter`, `homeBy`, `halalFood`).
 
 Give its plan as it stands, with its credits, links, "Changed" and "Travel warning" lines. Use the chain below for what it doesn't cover: step-free routes, crowding, court or pitch slots, two activities in one day, or a venue the person has already chosen.
 
@@ -92,7 +92,7 @@ Cinema tool → `plan_journey` (arriving) → `station_crowding` for the arrival
 - **Events:** listings are ticketed events only. Free events and most Christmas markets are missing; say so rather than inventing one.
 - **Halal:** listings come from open records, not certification bodies. Don't call a place certified.
 - **Crowding:** covers Tube stations and some Elizabeth line stations only. Busyness is relative to that station's own busiest time, so "quiet" at Bank is not the same crowd as "quiet" at a small station. If there's no live reading, use the usual pattern and say so.
-- **Weather:** a forecast, not an official warning. `plan_outing` does not check it. Rain is given in mm, so don't quote a percentage chance the answer doesn't give.
+- **Weather:** a forecast, not an official warning. `plan_outing` gives it for the hours of the two trips only, and leaves it out when no forecast is available: don't guess it. For an outdoor activity, call `weather_forecast` for the hours in between. Rain is given in mm, so don't quote a percentage chance the answer doesn't give.
 - **National Rail:** boards cover the next two hours. No direct train to a destination means none on the board; offer `plan_journey` for a route with changes.
 - **Lifts:** no outage listed means none reported, not a guarantee. For a step-free journey, suggest calling the help line before travelling.
 

@@ -285,7 +285,7 @@ Use this when the user asks what's on in London, or for dates, times, prices or 
 
 **Read.** Changes nothing.
 
-Use this when the user wants a plan with more than one part: something to do plus getting there, getting home or halal food. For example 'a film in Brixton tonight from Old Street, halal food first, home by 11'. One call replaces separate searches for films, events, classes, food and journeys: it compares everything on that day, checks live travel both ways, and returns one timed plan with booking links and up to two alternatives. Pass every constraint the user gave. For a single fact (showtimes, one journey, line status) use the specific tool.
+Use this when the user wants a plan with more than one part: something to do plus getting there, getting home or halal food. For example 'a film in Brixton tonight from Old Street, halal food first, home by 11'. One call replaces separate searches for films, events, classes, food and journeys: it compares everything on that day, checks live travel both ways, and returns one timed plan with booking links, up to two alternatives and the weather forecast for the trips there and home. Pass every constraint the user gave. For a single fact (showtimes, one journey, line status) use the specific tool.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
