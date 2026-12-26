@@ -12,6 +12,7 @@ The London Cinema tools answer from a stored copy of London cinema listings publ
 | The person wants | Call |
 |---|---|
 | Where and when one film is showing | `film_showtimes` |
+| What to see near a place, when no film is named | `film_showtimes` without `film` |
 | Everything on at one cinema | `cinema_schedule` |
 | Q&As, talks, previews, premieres, live scores, 35mm, 70mm, IMAX, or captioned, relaxed and other accessible screenings, across all films and venues | `special_screenings` |
 | To check a film title, or which films match a vague name | `search_films` |
@@ -19,7 +20,7 @@ The London Cinema tools answer from a stored copy of London cinema listings publ
 
 - Call `film_showtimes` or `cinema_schedule` directly when the film or cinema is clear. They match titles and names loosely by themselves.
 - Call `search_films` first when the title is vague ("the new Avengers", "that Wes Anderson film") or the first answer looks like the wrong film. Then call `film_showtimes` with the exact title from the results.
-- Call `search_cinemas` first when the person names an area rather than a cinema, then offer `cinema_schedule` for the one they pick.
+- Call `film_showtimes` without `film` when the person wants a recommendation or asks what is on in an area. Add `genre` if they said what kind. Use `search_cinemas` when they are choosing a cinema rather than a film.
 - The tools only cover London. For another city, say so rather than calling them.
 
 ## Fill in the arguments
@@ -53,6 +54,7 @@ If the `message` says no venue matched the area, try a nearby neighbourhood or a
 - `accessibilityLabels` are `Audio description`, `Subtitled`, `Hard of hearing`, `Relaxed`, `Baby friendly` and `Dog friendly`. Only mention them when the cinema lists them. If a screening has none, that does not mean it is inaccessible.
 - `occasionLabels` are events at that screening, such as `Q&A with Robert Petit`, `UK premiere` or `Preview`.
 - `soldOut: true` means the listing showed it as sold out. Say so, and do not suggest booking it.
+- Without `film`, `films` lists each film once with its genres, certificate, running time, nearest cinema and next times, leaving out screenings listed as sold out. They are in order of how many London cinemas show them (`londonCinemas`), which is not a rating.
 - `message` explains an empty result, such as no film matching or no screenings on that date.
 - `stale: true` means the stored listings are more than 18 hours old. Tell the person that times may have changed.
 - `asOf` is when the listings were captured.
@@ -68,6 +70,7 @@ Only showtimes that have not started yet are returned.
 - When the board is shown, keep the text short. The person can choose a date, filter by venue and open the booking page from the board.
 - Always include the credit "Screening data from Clusterflick (CC BY 4.0)". Remind the person to confirm the time on the cinema's booking page before they travel.
 - If nothing matches, say what you searched for and suggest a next step: another date, a wider area, no chain filter, or `search_films` to check the title.
+- For a recommendation, pick two or three films that suit what the person said, and say why. The tools hold no reviews: make clear any opinion of a film is your own knowledge, not opendata.global's.
 - Do not invent screenings, prices, seat availability or ratings. The tools do not return prices, trailers, reviews or synopses.
 
 ## Examples
@@ -77,4 +80,5 @@ Only showtimes that have not started yet are returned.
 - "Where can I see Dune: Part Three in IMAX this weekend?" Call `film_showtimes` for Saturday, then Sunday. Pick out showtimes whose `formatLabels` include `IMAX`.
 - "Anything with subtitles at the Ritzy tonight?" Call `cinema_schedule` with `cinema: "Ritzy"` and `period: "evening"`. List showtimes whose `accessibilityLabels` include `Subtitled`.
 - "What's a good cinema near Brixton?" Call `search_cinemas` with `Brixton`, then offer to show what's on at one of them.
+- "Anything good on near Hackney tonight?" Call `film_showtimes` with `area: "Hackney"` and `period: "evening"`, and no `film`.
 - "Is Dune: Part Three on near Islington tonight?" Call `film_showtimes` with `area: "Islington"` and `period: "evening"`.

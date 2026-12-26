@@ -32,11 +32,12 @@ Use this when the user asks which cinemas are in or near a London neighbourhood,
 
 **Read.** Changes nothing.
 
-Use this when the user asks where or when a film is showing at London cinemas. Films only: do not use it for musicals, plays, concerts or other live shows (Hamilton, The Lion King on stage); use search_events for those. Gives showtimes for one film on a date from the stored Clusterflick London snapshot. Optional area, chain and period filters: morning, afternoon, evening or all. Returns cinema booking links. Data is a stored snapshot, not a live cinema refresh.
+Use this when the user asks where or when a film is showing at London cinemas, or wants a film recommendation or what's on at the cinema near a place without naming a film ('anything good on near Hackney tonight?'): leave film out for that. Films only: do not use it for musicals, plays, concerts or other live shows (Hamilton, The Lion King on stage); use search_events for those. Gives showtimes for one film on a date from the stored Clusterflick London snapshot. Without film, lists the films near the area that are not listed as sold out, each with genres, certificate, running time, nearest cinema and next times. Optional genre, area, chain and period filters: morning, afternoon, evening or all. Returns cinema booking links. Data is a stored snapshot, not a live cinema refresh.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
-| `film` | string | yes | Film title, for example Avengers: Doomsday. |
+| `film` | string | no | Film title, for example Avengers: Doomsday. Leave it out when the user has not named a film. |
+| `genre` | string | no | Only without film, one of: family, horror, romantic comedy, comedy, action, thriller, science fiction, romance, documentary, drama, animation, fantasy, western, musical, crime, war, adventure, mystery, biopic, superhero, Christmas. |
 | `date` | string | no | London date as YYYY-MM-DD. Defaults to today in Europe/London. |
 | `area` | string | no | Optional London area: a neighbourhood or landmark (Islington, King's Cross, Soho), a postcode district (N1, WC2, SW1A), or central London / West End / the City. Neighbourhoods include cinemas within about 1 km. |
 | `chain` | string | no | Optional chain filter, for example Odeon or Vue. |
