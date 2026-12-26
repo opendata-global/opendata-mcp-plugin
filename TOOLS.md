@@ -1,6 +1,6 @@
 # Tools
 
-The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 25 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
+The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 26 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
 
 - **Output:** a text answer with its sources and when the data was last updated. Most tools also return the same data in a structured form, and some show a board.
 - **Errors:** a tool that cannot answer returns `isError: true` with a sentence saying why. Try live data again after a short wait.
@@ -336,3 +336,18 @@ Use this when the user asks how many companies there are, opened, closed or are 
 | `industry` | string | no | An everyday word (restaurants, construction, software, pubs) or UK SIC 2007 codes, whole or the first digits, separated by commas (56101,56102 or 43). |
 | `period` | string | no | For opened (default this_year) and closed (default this_month). One of: last_7_days, last_30_days, this_month, this_year, last_12_months. |
 | `rankBy` | string | no | Also list the top 10 towns or industries. One of: town, industry. |
+
+## Weather forecast anywhere in the world (`weather_forecast`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks about the weather, or whether to expect rain, wind, heat or cold, for any place in the world up to about 9 days ahead. For example: will it rain in Hackney at 6pm, what is the weather in Dubai this weekend, do I need a coat in New York tomorrow. For a London area, station or postcode, near is enough. For anywhere else give latitude, longitude and timezone, with near as the name to show. Gives temperature, feels-like, rain or snow in mm, wind and cloud: hourly for about two and a half days, then in 6-hour steps. It gives amounts of rain, not always a chance of rain, and does not include official severe weather warnings or past weather.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `near` | string | no | A London area, station or postcode, for example Hackney or SE1 9SG. With latitude and longitude, the name to show for that point, for example Dubai Marina. |
+| `latitude` | number | no | For anywhere in the world, in decimal degrees. Two decimals are enough. |
+| `longitude` | number | no | For anywhere in the world, in decimal degrees, negative to the west. |
+| `timezone` | string | no | IANA timezone for the times and dates, for example Asia/Dubai. Default Europe/London for a London place, otherwise UTC. |
+| `date` | string | no | First day wanted, YYYY-MM-DD in that timezone. Leave out to start now. |
+| `days` | integer | no | How many days, 1 to 9 (default 1). One day is hourly where available; more days come in 6-hour steps. |

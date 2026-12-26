@@ -1,6 +1,6 @@
 ---
 name: london-plans
-description: How to answer London questions that need more than one opendata.global feed, by chaining the tools. Covers a film, gig, show, class, swim, court or meal plus live TfL travel there and back; doing two things in one evening; fitting an activity around work or a last train; step-free journeys around lift outages; avoiding busy stations; and what to do when a feed has no data. Use when someone wants to go somewhere in London and needs a time, a place and a route, for example "a film in Brixton tonight and the train home", "a comedy show in Soho on Saturday and how to get there", "a swim after work near Old Street", "badminton Saturday morning and how to get there", or "halal dinner near the cinema after the film".
+description: How to answer London questions that need more than one opendata.global feed, by chaining the tools. Covers a film, gig, show, class, swim, court or meal plus live TfL travel there and back; doing two things in one evening; fitting an activity around work or a last train; step-free journeys around lift outages; avoiding busy stations; checking the weather for the time outside; and what to do when a feed has no data. Use when someone wants to go somewhere in London and needs a time, a place and a route, for example "a film in Brixton tonight and the train home", "a comedy show in Soho on Saturday and how to get there", "a swim after work near Old Street", "badminton Saturday morning and how to get there", or "halal dinner near the cinema after the film".
 ---
 
 # Answering London questions across feeds
@@ -13,6 +13,7 @@ Several feeds, one endpoint. Each tool answers on its own; the value is in chain
 | Sport sessions (OpenActive, CC BY 4.0) | `sports_sessions` | Classes and court, pitch or lane slots: time, price, spaces left, booking link | Venue postcode, start, end |
 | Sport venues (Overture, OpenActive and others) | `search_sports_venues`, `sports_venue_details` | Gyms, studios, pools, courts near a place; booking system; website | Venue id (for `sports_sessions`), postcode |
 | Events (Skiddle) | `search_events` | Gigs, theatre, comedy, club nights, festivals, seasonal and family events: date, time, price, ticket link | Venue postcode, start |
+| Weather (MET Norway, CC BY 4.0) | `weather_forecast` | Rain, temperature, wind and cloud by the hour for the venue | Whether to change the slot, the day or how to travel |
 | Halal food (FSA, Overture and others) | `search_halal_places`, `halal_place_details` | Restaurants, takeaways and shops near a place, hygiene rating, why listed | Postcode |
 | Transport (TfL Open Data, live) | `plan_journey`, `line_status`, `next_arrivals`, `bike_availability` | Journeys with times and fares, disruption, live departures, bikes | Times to leave and arrive, stations used |
 | National Rail (National Rail, live) | `rail_departures`, `rail_service` | A station's next trains with platform, delays and cancellations; trains to one station and the fastest; every stop one train makes | Platform, live departure and arrival times |
@@ -35,7 +36,8 @@ Give its plan as it stands, with its credits, links, "Changed" and "Travel warni
    - If a leg is a National Rail train, `rail_departures` for the boarding station with `to` set to where the leg ends, for the live platform and delay.
    - If the person mentions a wheelchair, a buggy, heavy luggage or step-free access, call `lift_outages` for each station where they board, change or leave.
    - If they want to avoid crowds or the trip is near a peak, call `station_crowding` for the busiest station on the route.
-6. **Answer as one plan:** leave at, arrive at, the activity with its booking link, and the options home.
+6. **Check the weather when it matters.** For an outdoor activity, cycling or a long walk, call `weather_forecast` once with the venue's postcode in `near` and the `date`, and read the hours they will be outside.
+7. **Answer as one plan:** leave at, arrive at, the activity with its booking link, and the options home.
 
 Pass postcodes, not venue names, to `plan_journey`: they always resolve. Times are London time. Turn "tonight", "Saturday" or "after work" into a date (YYYY-MM-DD) and times (HH:MM) before calling.
 
@@ -70,6 +72,12 @@ Search near where they will be, starting after they can get there: `sports_sessi
 **Step-free trip.** "I use a wheelchair: Stratford to a film at the Barbican tonight."
 Film tool → `plan_journey` there → `lift_outages` for each station in the journey's legs. If a lift is out, follow TfL's suggested alternative, or re-plan from a different station, and say why. Give the step-free help line it returns.
 
+**Outdoors, if it stays dry.** "Tennis near SE1 on Saturday, only if it's dry."
+`sports_sessions` (`near: SE1`, `activity: tennis`, `date`) → `weather_forecast` (`near: venue postcode`, same `date`) → offer the slots in the driest hours. If none is dry, say so and offer another day or an indoor court.
+
+**Cycle or not.** "Should I get a bike home from Waterloo at 6?"
+`weather_forecast` (`near: Waterloo`) for 18:00 → `bike_availability` if it looks fine, or `plan_journey` if it is wet or windy. Give both and let the person choose.
+
 **Dodge the crowds.** "Is Bank busy? I want to go when it's quieter."
 `station_crowding` (`station: Bank`). If it's busy, give the quietest time in the next 3 hours, or a nearby station on the same line, and check that one too. For a plan on another day, pass `day` (Mon to Sun) to get the usual pattern.
 
@@ -84,6 +92,7 @@ Cinema tool → `plan_journey` (arriving) → `station_crowding` for the arrival
 - **Events:** listings are ticketed events only. Free events and most Christmas markets are missing; say so rather than inventing one.
 - **Halal:** listings come from open records, not certification bodies. Don't call a place certified.
 - **Crowding:** covers Tube stations and some Elizabeth line stations only. Busyness is relative to that station's own busiest time, so "quiet" at Bank is not the same crowd as "quiet" at a small station. If there's no live reading, use the usual pattern and say so.
+- **Weather:** a forecast, not an official warning. `plan_outing` does not check it. Rain is given in mm, so don't quote a percentage chance the answer doesn't give.
 - **National Rail:** boards cover the next two hours. No direct train to a destination means none on the board; offer `plan_journey` for a route with changes.
 - **Lifts:** no outage listed means none reported, not a guarantee. For a step-free journey, suggest calling the help line before travelling.
 

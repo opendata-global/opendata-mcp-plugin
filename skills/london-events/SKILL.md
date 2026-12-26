@@ -30,6 +30,8 @@ description: How to answer "what's on in London" questions with search_events, f
 
 Each event has a venue postcode. For "a gig in Camden tonight and how do I get there", call `search_events`, pick the event with the person, then `plan_journey` to the postcode with `timeIs: "arriving"` 15 to 20 minutes before the start (doors often open earlier). For the way back, ask or estimate the end (most gigs and shows run 2 to 3 hours) and plan the return after it.
 
+For an open-air event (a festival, a market, a light trail), call `weather_forecast` with the venue's postcode in `near` and the event's `date`, and read the hours the person will be there. For an indoor show it only matters for the walk.
+
 ## Limits of the data
 
 - **Ticketed events only.** Free events, most Christmas markets, community fairs and many pub gigs are not in the listings. If someone asks for one and nothing comes back, say the listings cover ticketed events and suggest the organiser's own site; don't invent events.
