@@ -16,6 +16,7 @@ Several feeds, one endpoint. Each tool answers on its own; the value is in chain
 | Halal food (FSA, Overture and others) | `search_halal_places`, `halal_place_details` | Restaurants, takeaways and shops near a place, hygiene rating, why listed | Postcode |
 | Transport (TfL Open Data, live) | `plan_journey`, `line_status`, `next_arrivals`, `bike_availability` | Journeys with times and fares, disruption, live departures, bikes | Times to leave and arrive, stations used |
 | National Rail (National Rail, live) | `rail_departures`, `rail_service` | A station's next trains with platform, delays and cancellations; trains to one station and the fastest; every stop one train makes | Platform, live departure and arrival times |
+| Roads (TfL Open Data, live) | `road_closures`, `road_disruptions` | Closed roads, bridges and tunnels now or on a day ahead; all roadworks and incidents, by road, borough or place | Whether to change the route when driving, cycling or taking a taxi |
 | Station conditions (TfL Open Data, live) | `station_crowding`, `lift_outages` | How busy a Tube station is now and its quiet times; lifts out of service and the step-free alternative | Whether to shift the time or the station |
 
 ## One call first: `plan_outing`

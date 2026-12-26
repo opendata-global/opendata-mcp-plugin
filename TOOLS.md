@@ -1,6 +1,6 @@
 # Tools
 
-The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 23 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
+The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 25 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
 
 - **Output:** a text answer with its sources and when the data was last updated. Most tools also return the same data in a structured form, and some show a board.
 - **Errors:** a tool that cannot answer returns `isError: true` with a sentence saying why. Try live data again after a short wait.
@@ -217,6 +217,29 @@ Use this when the user asks about past problems on London Tube, Elizabeth line, 
 | `station` | string | no | Optional station name, for its lift outages, for example Green Park. |
 | `date` | string | no | Optional past date YYYY-MM-DD, for what happened that day. |
 | `days` | integer | no | How far back to count. Default 28. One of: 7, 28, 90. |
+
+## London road closures (`road_closures`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks which roads, bridges or tunnels are closed in London, now or on a day ahead: 'is Westminster Bridge closed?', 'road closures near Camden this Saturday', 'is the Blackwall Tunnel shut tonight?'. Give near for one road, bridge, tunnel, borough, station or area, or leave it out for the whole of London. Give date for a later day. Returns each closure from TfL with the street, direction, reason, start and end times, advice and later dates if it repeats. The structured result has the closed stretch as GeoJSON lines where TfL draws one, for maps and simulations. Live TfL data for main roads and larger works, so finding none does not mean a road is open. For roadworks and lane closures use road_disruptions.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `near` | string | no | Optional road, bridge, tunnel, borough, station, area or 'lat,lon', for example Westminster Bridge, A40 or Camden. |
+| `date` | string | no | Optional date YYYY-MM-DD, today or later, for closures planned that day. Default now. |
+| `limit` | integer | no | How many to list. Default 10, maximum 25. |
+
+## London roadworks and traffic incidents (`road_disruptions`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks about roadworks, lane closures, traffic incidents or what is holding up a road in London, for driving, cycling, a taxi or a delivery. Give near to check one road (A40, Putney High Street), borough, station or area, or leave it out for the whole of London. Returns TfL's live description of each one with its severity, dates, advice and any closed street and direction. It covers main roads and larger works, not every local roadwork, so finding none does not mean a road is clear. For closed roads only, or a day ahead, use road_closures. For Tube and train lines use line_status.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `near` | string | no | Optional road number or name, borough, station, area or 'lat,lon', for example A40, Putney High Street or Camden. |
+| `limit` | integer | no | How many to list. Default 10, maximum 25. |
 
 ## Live London bus arrivals (`bus_arrivals`)
 
