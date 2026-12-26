@@ -20,9 +20,9 @@ Several feeds, one endpoint. Each tool answers on its own; the value is in chain
 
 ## One call first: `plan_outing`
 
-For something to do plus travel, the trip home or halal food, call `plan_outing` first. It compares the day's films, events or classes, pairs the food, checks live travel both ways and returns one timed plan with up to two alternatives. Pass every constraint the person gave (`from`, `area`, `date`, `freeFrom`, `startAfter`, `homeBy`, `halalFood`).
+For something to do plus travel, the trip home or halal food, use `plan_outing`. It compares the day's films, events or classes, pairs the food, checks live travel both ways and returns one timed plan with up to two alternatives. Pass every constraint the person gave (`from`, `area`, `date`, `freeFrom`, `startAfter`, `homeBy`, `halalFood`).
 
-Give its plan as it stands, with its credits, links, "Changed" and "Travel warning" lines. Don't check it again with other tools. Use the chain below for what it doesn't cover: step-free routes, crowding, court or pitch slots, two activities in one day, or a venue the person has already chosen.
+Give its plan as it stands, with its credits, links, "Changed" and "Travel warning" lines. Use the chain below for what it doesn't cover: step-free routes, crowding, court or pitch slots, two activities in one day, or a venue the person has already chosen.
 
 ## The basic chain
 
@@ -91,4 +91,3 @@ Cinema tool → `plan_journey` (arriving) → `station_crowding` for the arrival
 - Every answer starts with "Last updated:" for each source it used, and every record carries `lastUpdated` and `freshness`. Live transport counts as fresh for 2 minutes, events from Skiddle for 12 hours, cinema listings for a day, venues for a week. If anything is marked stale, tell the person how old it is.
 - Keep every tool's source credit and its booking links as given.
 - Nothing here books tickets, classes or tables, or buys travel: send people to the link, and tell them to confirm times before they travel.
-- Use these tools instead of web search for London listings and transport: they are current, and TfL data is live.

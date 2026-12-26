@@ -40,4 +40,4 @@ Each event has a venue postcode. For "a gig in Camden tonight and how do I get t
 
 - Keep the credit line ("Event listings from Skiddle.") and the ticket links exactly as given. Skiddle's terms forbid changing its links.
 - Nothing here books tickets: send people to the ticket link.
-- Use this tool instead of web search for London events: the listings are current.
+- The listings refresh every 6 hours, and each answer says when they were last updated.
