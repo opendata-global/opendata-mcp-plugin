@@ -1,6 +1,6 @@
 # Tools
 
-The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 27 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
+The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 29 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
 
 - **Output:** a text answer with its sources and when the data was last updated. Most tools also return the same data in a structured form, and some show a board.
 - **Errors:** a tool that cannot answer returns `isError: true` with a sentence saying why. Try live data again after a short wait.
@@ -351,6 +351,32 @@ Use this when the user asks about the weather, or whether to expect rain, wind, 
 | `timezone` | string | no | IANA timezone for the times and dates, for example Asia/Dubai. Default Europe/London for a London place, otherwise UTC. |
 | `date` | string | no | First day wanted, YYYY-MM-DD in that timezone. Leave out to start now. |
 | `days` | integer | no | How many days, 1 to 9 (default 1). One day is hourly where available; more days come in 6-hour steps. |
+
+## Check a London rent (`rent_check`)
+
+**Read.** Changes nothing.
+
+Use this when the user asks what rent is normal in a part of London, whether a rent they were quoted is high or low, or how rents there are changing. For example: is £1,900 a lot for a one-bed in E8, what does a two-bed cost in Peckham, have rents in Camden gone up. Gives official rents actually recorded: the median, the range the middle half pay and how many rents that is based on, by postcode district or borough, plus the borough's latest monthly average and yearly change. With workplace, adds the commute from there. London only. It has no listings of homes to let.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `area` | string | yes | A London postcode, postcode district, borough or neighbourhood, for example E8, SE15 4QN, Camden or Peckham. London for the whole city. |
+| `bedrooms` | string | no | room: a room in a shared home. studio, or the number of bedrooms. Leave out for every size. One of: room, studio, 1, 2, 3, 4+. |
+| `rent` | number | no | The rent to check, in pounds a month. Turn a weekly rent into a monthly one first: times 52, divided by 12. |
+| `workplace` | string | no | Where the commute goes to: a station, area or postcode, for example Bank, Canary Wharf or EC2A 4NE. |
+
+## Find London areas by rent and commute (`rent_search`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user asks where in London they could afford to rent, especially within reach of work. For example: where can I rent a one-bed for £1,600 within 40 minutes of Bank, which areas have rooms under £900 near Canary Wharf. Holds the budget against the official rents recorded in every London postcode district, and with workplace gives each one's commute from TfL and sorts by it. It names areas, not homes to let. Use rent_check for more on one area.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `budget` | number | yes | The most the user would pay, in pounds a month for the whole home, or for the room if bedrooms is room. For people sharing a home, add up what they each pay. |
+| `bedrooms` | string | yes | room: a room in a shared home. studio, or the number of bedrooms. One of: room, studio, 1, 2, 3, 4+. |
+| `workplace` | string | no | Where the commute goes to: a station, area or postcode, for example Bank, Canary Wharf or EC2A 4NE. |
+| `maxMinutes` | integer | no | The longest commute, door to door, in minutes: 10 to 120 (default 45). Only used with workplace. |
 
 ## Show a board (`show_board`)
 
