@@ -46,7 +46,7 @@ If the `message` says no venue matched the area, try a nearby neighbourhood or a
 
 ## Read the results
 
-`film_showtimes` and `cinema_schedule` return a short text answer and an interactive board. The board's data has the same content:
+`film_showtimes` and `cinema_schedule` return a short text answer. On the single-area address (`/cinema/mcp`) they also return the same content as data:
 
 - `days` holds up to 5 days from the requested date, so the person can look ahead. `cinemas` (for a film) or `films` (for a cinema) holds the requested date.
 - Each showtime has `start` (24-hour London time), and may have `screen`, `soldOut`, `bookingUrl`, `formatLabels` and `accessibilityLabels`.
@@ -59,7 +59,7 @@ If the `message` says no venue matched the area, try a nearby neighbourhood or a
 - `stale: true` means the stored listings are more than 18 hours old. Tell the person that times may have changed.
 - `asOf` is when the listings were captured.
 
-The boards are capped: at most 8 cinemas for a film, 8 films for a cinema, and 8 start times per cinema in each part of the day. A film showing at many cinemas will not list them all. If the person needs a particular place, narrow the search with `area` or `chain` rather than assuming a cinema is not showing it.
+Answers are capped: at most 8 cinemas for a film, 8 films for a cinema, and 8 start times per cinema in each part of the day. A film showing at many cinemas will not list them all. If the person needs a particular place, narrow the search with `area` or `chain` rather than assuming a cinema is not showing it.
 
 Only showtimes that have not started yet are returned.
 
@@ -67,7 +67,7 @@ Only showtimes that have not started yet are returned.
 
 - Lead with what the person asked for, such as the nearest or earliest suitable screening, rather than repeating the whole board.
 - Name the cinema, the time and anything notable, such as format, subtitles or sold out.
-- When the board is shown, keep the text short. The person can choose a date, filter by venue and open the booking page from the board.
+- To let the person pick a time and book, call `show_board` once, last, with only the screenings you recommend. Then keep the text short.
 - Always include the credit "Screening data from Clusterflick (CC BY 4.0)". Remind the person to confirm the time on the cinema's booking page before they travel.
 - If nothing matches, say what you searched for and suggest a next step: another date, a wider area, no chain filter, or `search_films` to check the title.
 - For a recommendation, pick two or three films that suit what the person said, and say why. The tools hold no reviews: make clear any opinion of a film is your own knowledge, not opendata.global's.

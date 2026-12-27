@@ -1,6 +1,6 @@
 # Tools
 
-The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 26 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
+The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 27 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
 
 - **Output:** a text answer with its sources and when the data was last updated. Most tools also return the same data in a structured form, and some show a board.
 - **Errors:** a tool that cannot answer returns `isError: true` with a sentence saying why. Try live data again after a short wait.
@@ -245,7 +245,7 @@ Use this when the user asks about roadworks, lane closures, traffic incidents or
 
 **Read.** Changes nothing. Live data, so the same call can give a different answer later.
 
-Use this when the user asks when the next bus is, about bus times or countdowns, or which buses stop near a place in London. Give the stop name on the flag, a street, postcode, station or area, a stop's NaPTAN id from an earlier answer, or 'lat,lon'. If the route does not stop there, the answer says so and gives that route's nearest stops. Returns each matching stop (letter, direction, routes) with live countdowns, and shows them on a map. Optional route filters to one bus route. Live TfL data, not a timetable.
+Use this when the user asks when the next bus is, about bus times or countdowns, or which buses stop near a place in London. Give the stop name on the flag, a street, postcode, station or area, a stop's NaPTAN id from an earlier answer, or 'lat,lon'. If the route does not stop there, the answer says so and gives that route's nearest stops. Returns each matching stop (letter, direction, routes) with live countdowns. Optional route filters to one bus route. Live TfL data, not a timetable.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
@@ -351,3 +351,15 @@ Use this when the user asks about the weather, or whether to expect rain, wind, 
 | `timezone` | string | no | IANA timezone for the times and dates, for example Asia/Dubai. Default Europe/London for a London place, otherwise UTC. |
 | `date` | string | no | First day wanted, YYYY-MM-DD in that timezone. Leave out to start now. |
 | `days` | integer | no | How many days, 1 to 9 (default 1). One day is hourly where available; more days come in 6-hour steps. |
+
+## Show a board (`show_board`)
+
+**Read.** Changes nothing.
+
+Shows the user one board next to your answer. Call it at most once per answer, as the last call, after you have chosen what to recommend. Use it when the user has to choose between options, find a place or follow steps: times (showtimes, sessions, events or departures to pick from), map (where places or bus stops are), route (one journey's steps on a map), plan (a timeline of two or more things, such as travel, food and a film; always for a plan_outing answer), compare (two to four options side by side). Do not use it for a yes or no, a single fact, a phone number, line status, or when nothing suitable was found: answer those in words. In from, repeat the calls whose answers you used, with the same arguments, and use keep to show only what you recommend. Leave out calls that did not help. It looks nothing new up, so call the other tools first.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `view` | string | yes | times, map, route, plan or compare. One of: times, map, route, plan, compare. |
+| `title` | string | yes | A short heading for the user, up to 60 characters, for example 'Dune near Hackney tonight'. |
+| `from` | array | yes | The calls to show, in the order they should appear. |
