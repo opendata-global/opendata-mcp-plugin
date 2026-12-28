@@ -276,8 +276,10 @@ Use this when the user asks what's on in London, or for dates, times, prices or 
 | `near` | string | no | Optional London area, station, postcode district or 'lat,lon', for example Soho, Brixton, King's Cross or SE1. Default central London. |
 | `date` | string | no | Optional first day, YYYY-MM-DD in London. Default today. |
 | `days` | integer | no | How many days from date to cover. Default 1, maximum 31. |
+| `startAfter` | string | no | Optional earliest start, HH:MM. For 'evening' use 17:00. |
+| `startBefore` | string | no | Optional latest start, HH:MM. |
 | `category` | string | no | Optional kind of event. One of: music, nightlife, theatre, comedy, arts, family, sport, festivals, seasonal, food, experiences, workshops. |
-| `keyword` | string | no | Optional words to match, for example an artist, show, 'christmas market' or 'jazz'. |
+| `keyword` | string | no | Optional words to match, for example an artist, show, 'christmas market', 'jazz' or 'musical'. |
 | `radiusMiles` | number | no | Optional search radius in miles. Default 2 around a place, 10 for all of London; maximum 20. |
 | `limit` | integer | no | Events to list. Default 10, maximum 25. |
 

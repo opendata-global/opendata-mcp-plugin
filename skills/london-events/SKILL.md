@@ -14,9 +14,11 @@ description: How to answer "what's on in London" questions with search_events, f
 - "This weekend": Saturday's date and `days: 2`.
 - "Over Christmas" or "next week": the first day and `days: 7`.
 
+**Time of day.** `startAfter` and `startBefore` (`HH:MM`) keep only events starting then. For "in the evening" use `startAfter: "17:00"`: Skiddle gives one performance of a show each day, usually the matinee, so the answer names shows that may also have an evening one. Say so, and never guess the evening time.
+
 **Place.** `near` takes a London area ("Soho", "Shoreditch"), a station ("King's Cross"), a postcode district ("SE1") or `lat,lon`. Leave it out for all of London (a 10-mile radius around the centre). Around a place the radius is 2 miles; widen it with `radiusMiles` (up to 20) if little comes back.
 
-**Kind of event.** `category` is one of `music`, `nightlife`, `theatre`, `comedy`, `arts`, `family`, `sport`, `festivals`, `seasonal`, `food`, `experiences` or `workshops`. Pantomimes and Christmas shows are mostly under `seasonal` or `theatre`.
+**Kind of event.** `category` is one of `music`, `nightlife`, `theatre`, `comedy`, `arts`, `family`, `sport`, `festivals`, `seasonal`, `food`, `experiences` or `workshops`. Pantomimes and Christmas shows are mostly under `seasonal` or `theatre`. For musicals put `musical` in `keyword`: the listings only say theatre, so opendata.global picks them out, and the answer says so.
 
 **Words.** `keyword` matches an artist, show or theme: "Taylor Swift", "jazz", "Cinderella", "christmas". Use it instead of a category when the person names something specific.
 
