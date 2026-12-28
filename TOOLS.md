@@ -126,7 +126,7 @@ Details for one London sport or fitness venue: categories, address postcode, pho
 
 **Read.** Changes nothing.
 
-Use this when the user asks for halal restaurants, takeaways, caterers, butchers or grocers in London. Give a place (postcode such as E1 or E1 6AN, or a neighbourhood such as Whitechapel) to list the nearest, closest first, with distance and FSA hygiene rating. kind: eat (restaurants, takeaways, caterers; default), shop (butchers, grocers, supermarkets) or any. Each result says which source calls it halal; this is not certification. London only.
+Use this when the user asks for halal restaurants, takeaways, caterers, butchers or grocers in London. Give a place (postcode such as E1 or E1 6AN, or a neighbourhood such as Whitechapel) to list the nearest, closest first, with distance and FSA hygiene rating. kind: eat (restaurants, takeaways, caterers; default), shop (butchers, grocers, supermarkets) or any. Each result says which source calls it halal; this is not certification. OpenStreetMap's places come as a second list, without hygiene ratings. London only.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|

@@ -14,7 +14,7 @@ Several feeds, one endpoint. Each tool answers on its own; the value is in chain
 | Sport venues (Overture, OpenActive and others) | `search_sports_venues`, `sports_venue_details` | Gyms, studios, pools, courts near a place; booking system; website | Venue id (for `sports_sessions`), postcode |
 | Events (Skiddle) | `search_events` | Gigs, theatre, comedy, club nights, festivals, seasonal and family events: date, time, price, ticket link | Venue postcode, start |
 | Weather (MET Norway, CC BY 4.0) | `weather_forecast` | Rain, temperature, wind and cloud by the hour for the venue | Whether to change the slot, the day or how to travel |
-| Halal food (FSA, Overture and others) | `search_halal_places`, `halal_place_details` | Restaurants, takeaways and shops near a place, hygiene rating, why listed | Postcode |
+| Halal food (FSA, Overture, OpenStreetMap) | `search_halal_places`, `halal_place_details` | Restaurants, takeaways and shops near a place, hygiene rating, why listed | Postcode |
 | Transport (TfL Open Data, live) | `plan_journey`, `line_status`, `next_arrivals`, `bike_availability` | Journeys with times and fares, disruption, live departures, bikes | Times to leave and arrive, stations used |
 | National Rail (National Rail, live) | `rail_departures`, `rail_service` | A station's next trains with platform, delays and cancellations; trains to one station and the fastest; every stop one train makes | Platform, live departure and arrival times |
 | Roads (TfL Open Data, live) | `road_closures`, `road_disruptions` | Closed roads, bridges and tunnels now or on a day ahead; all roadworks and incidents, by road, borough or place | Whether to change the route when driving, cycling or taking a taxi |
@@ -90,7 +90,7 @@ Cinema tool → `plan_journey` (arriving) → `station_crowding` for the arrival
 - **Members only:** premium chains are mostly members-only; say so rather than suggesting a class someone can't book.
 - **No match:** say what you searched (place, radius, date) and offer to widen the radius or change the time.
 - **Events:** listings are ticketed events only. Free events and most Christmas markets are missing; say so rather than inventing one.
-- **Halal:** listings come from open records, not certification bodies. Don't call a place certified.
+- **Halal:** listings come from open records, not certification bodies. Don't call a place certified. OpenStreetMap's places come as a second list with its own credit: a place can be in both, so mention it once. A place in neither may still be halal.
 - **Crowding:** covers Tube stations and some Elizabeth line stations only. Busyness is relative to that station's own busiest time, so "quiet" at Bank is not the same crowd as "quiet" at a small station. If there's no live reading, use the usual pattern and say so.
 - **Weather:** a forecast, not an official warning. `plan_outing` gives it for the hours of the two trips only, and leaves it out when no forecast is available: don't guess it. For an outdoor activity, call `weather_forecast` for the hours in between. Rain is given in mm, so don't quote a percentage chance the answer doesn't give.
 - **National Rail:** boards cover the next two hours. No direct train to a destination means none on the board; offer `plan_journey` for a route with changes.

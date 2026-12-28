@@ -26,7 +26,7 @@ There is nothing to configure. [TOOLS.md](TOOLS.md) describes every tool and its
 - Halal listings come from open data and are not certification.
 - Cinema times are a stored copy, refreshed regularly. Transport is live. Check before you travel.
 
-Data comes from Clusterflick (CC BY 4.0), TfL Open Data, National Rail, Overture Maps, OpenActive, the Food Standards Agency, Skiddle, Companies House and the Office for National Statistics (Open Government Licence v3.0) and MET Norway (CC BY 4.0). opendata.global is not affiliated with or endorsed by TfL, National Rail or Rail Delivery Group.
+Data comes from Clusterflick (CC BY 4.0), TfL Open Data, National Rail, Overture Maps, OpenActive, the Food Standards Agency, © OpenStreetMap contributors (ODbL), Skiddle, Companies House and the Office for National Statistics (Open Government Licence v3.0) and MET Norway (CC BY 4.0). opendata.global is not affiliated with or endorsed by TfL, National Rail or Rail Delivery Group.
 
 The MIT licence covers the files in this repository. The data the server returns stays under each provider's own terms.
 
