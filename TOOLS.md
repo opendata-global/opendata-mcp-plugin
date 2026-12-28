@@ -1,6 +1,6 @@
 # Tools
 
-The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 29 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
+The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 30 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
 
 - **Output:** a text answer with its sources and when the data was last updated. Most tools also return the same data in a structured form, and some show a board.
 - **Errors:** a tool that cannot answer returns `isError: true` with a sentence saying why. Try live data again after a short wait.
@@ -379,6 +379,16 @@ Use this when the user asks where in London they could afford to rent, especiall
 | `bedrooms` | string | yes | room: a room in a shared home. studio, or the number of bedrooms. One of: room, studio, 1, 2, 3, 4+. |
 | `workplace` | string | no | Where the commute goes to: a station, area or postcode, for example Bank, Canary Wharf or EC2A 4NE. |
 | `maxMinutes` | integer | no | The longest commute, door to door, in minutes: 10 to 120 (default 45). Only used with workplace. |
+
+## London data for 3D cities, games and simulations (`simulation_data`)
+
+**Read.** Changes nothing. Live data, so the same call can give a different answer later.
+
+Use this when the user is building a 3D city, game, map or simulation of London and wants real data in it: live moving trains, the rail network, bike docks, road closures or bus stops. Gives URLs the program fetches itself as JSON, with no key and from any web page, plus the fields, how often to refresh, and code to load the data and animate trains. Leave out feed for the full list and starter code; name one feed to see its fields and a real sample record. Covers London transport. It does not have building shapes, terrain, station depths or people.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `feed` | string | no | One feed to look at closely. Leave out for all of them. One of: network, trains, bikes, roads, bus-stops. |
 
 ## Show a board (`show_board`)
 
