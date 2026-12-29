@@ -1,20 +1,20 @@
 ---
 name: weather
-description: How to answer weather questions for anywhere in the world with weather_forecast, from MET Norway. Use when someone asks about the weather, rain, wind, heat or cold in a place, whether to take a coat or umbrella, which day is best for something outdoors, or whether to walk, cycle or play outside, up to about 9 days ahead. Covers giving coordinates and a timezone outside London, choosing the day, reading hourly and 6-hour steps, matching the forecast to a plan, and what a forecast cannot say.
+description: How to answer London weather questions with weather_forecast, from MET Norway. Use when someone asks about the weather, rain, wind, heat or cold in London, whether to take a coat or umbrella, which day is best for something outdoors, or whether to walk, cycle or play outside, up to about 9 days ahead. Covers giving the place, choosing the day, reading hourly and 6-hour steps, matching the forecast to a plan, and what a forecast cannot say.
 ---
 
-# Weather anywhere in the world
+# London weather
 
-`weather_forecast` gives MET Norway's forecast for one point: temperature, feels-like, rain or snow, wind and cloud, about 9 days ahead. It is read-only.
+`weather_forecast` gives MET Norway's forecast for one point in London: temperature, feels-like, rain or snow, wind and cloud, about 9 days ahead. It is read-only.
 
 ## Fill in the arguments
 
 **Place.**
-- In London, `near` is enough: an area, a station or a postcode ("Hackney", "SE1 9SG"). When another tool has just given a venue, use the venue's postcode.
-- Anywhere else, give `latitude`, `longitude` and `timezone` (an IANA name such as `Asia/Dubai`), with `near` as the name to show. Two decimals are enough.
-- If the place could be more than one (Cambridge, Portland), ask which.
+- `near` is enough: an area, a station or a postcode ("Hackney", "SE1 9SG"). When another tool has just given a venue, use the venue's postcode.
+- For a point with no name or postcode, give `latitude` and `longitude`, with `near` as the name to show.
+- **London only.** For anywhere else, say it is not covered. Don't give the London forecast for a place outside it.
 
-**When.** `date` is `YYYY-MM-DD` in that place's timezone.
+**When.** `date` is `YYYY-MM-DD`, London time.
 - Now or the next few hours: leave out `date` and `days`. The answer covers the next 24 hours.
 - One day: `date` alone. A weekend: Saturday's `date` and `days: 2`.
 - Comparing days: one call with `days` up to 9.
@@ -27,6 +27,7 @@ description: How to answer weather questions for anywhere in the world with weat
 - As a rough guide for one hour: under 0.5 mm is light, over 4 mm is heavy.
 - Wind is in metres per second. For people who use mph, multiply by 2.24 (5 m/s is about 11 mph), and call it approximate.
 - The structured result has the same steps, with more detail such as humidity and UV index. `symbolCode` is MET Norway's own code.
+- The forecast is for the nearest of our points across London, at most 4 km from the place. The answer says which, and how far.
 - Forecasts further ahead are less certain. Say so for anything beyond about 3 days.
 
 ## Join it to a plan
@@ -47,7 +48,7 @@ Match the step to the time the person will be outside, not to the whole day.
 
 ## Limits
 
-- **No warnings.** The forecast does not include official severe weather warnings, and an ordinary forecast does not mean there are none. If wind, snow, heat or heavy rain could put someone at risk, tell them to check the national weather service (in the UK, the Met Office).
+- **No warnings.** The forecast does not include official severe weather warnings, and an ordinary forecast does not mean there are none. If wind, snow, heat or heavy rain could put someone at risk, tell them to check the Met Office.
 - No past weather, pollen, air quality, tides or flood alerts.
 - If it says the forecast is not available, say so. Don't fill in the weather from memory.
 
@@ -59,5 +60,5 @@ Match the step to the time the person will be outside, not to the whole day.
 ## Examples
 
 - "Will it rain in Hackney at 6 tonight?" Call with `near: "Hackney"` and read the 18:00 step.
-- "What's the weather in Dubai this weekend?" `near: "Dubai"`, `latitude: 25.2`, `longitude: 55.27`, `timezone: "Asia/Dubai"`, Saturday's `date` and `days: 2`.
+- "What's the weather in Greenwich this weekend?" `near: "Greenwich"`, Saturday's `date` and `days: 2`.
 - "Tennis near SE1 on Saturday morning, if it's dry." `sports_sessions` for the slots, then `weather_forecast` for the venue's postcode and that `date`. Offer the driest slots.

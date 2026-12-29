@@ -339,19 +339,18 @@ Use this when the user asks how many companies there are, opened, closed or are 
 | `period` | string | no | For opened (default this_year) and closed (default this_month). One of: last_7_days, last_30_days, this_month, this_year, last_12_months. |
 | `rankBy` | string | no | Also list the top 10 towns or industries. One of: town, industry. |
 
-## Weather forecast anywhere in the world (`weather_forecast`)
+## London weather forecast (`weather_forecast`)
 
 **Read.** Changes nothing. Live data, so the same call can give a different answer later.
 
-Use this when the user asks about the weather, or whether to expect rain, wind, heat or cold, for any place in the world up to about 9 days ahead. For example: will it rain in Hackney at 6pm, what is the weather in Dubai this weekend, do I need a coat in New York tomorrow. For a London area, station or postcode, near is enough. For anywhere else give latitude, longitude and timezone, with near as the name to show. Gives temperature, feels-like, rain or snow in mm, wind and cloud: hourly for about two and a half days, then in 6-hour steps. It gives amounts of rain, not always a chance of rain, and does not include official severe weather warnings or past weather.
+Use this when the user asks about the weather, or whether to expect rain, wind, heat or cold, in London up to about 9 days ahead. For example: will it rain in Hackney at 6pm, which day this weekend is drier for Hyde Park, do I need a coat in Croydon tomorrow. Give the area, station or postcode in near. The forecast is for the nearest of our points across London, at most 4 km away, and the answer says which. It covers London only. Gives temperature, feels-like, rain or snow in mm, wind and cloud: hourly for about two and a half days, then in 6-hour steps. It gives amounts of rain, not always a chance of rain, and does not include official severe weather warnings or past weather.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
-| `near` | string | no | A London area, station or postcode, for example Hackney or SE1 9SG. With latitude and longitude, the name to show for that point, for example Dubai Marina. |
-| `latitude` | number | no | For anywhere in the world, in decimal degrees. Two decimals are enough. |
-| `longitude` | number | no | For anywhere in the world, in decimal degrees, negative to the west. |
-| `timezone` | string | no | IANA timezone for the times and dates, for example Asia/Dubai. Default Europe/London for a London place, otherwise UTC. |
-| `date` | string | no | First day wanted, YYYY-MM-DD in that timezone. Leave out to start now. |
+| `near` | string | no | A London area, station or postcode, for example Hackney or SE1 9SG. With latitude and longitude, the name to show for that point. |
+| `latitude` | number | no | Instead of near, a point in London in decimal degrees. Two decimals are enough. |
+| `longitude` | number | no | With latitude, in decimal degrees, negative to the west. |
+| `date` | string | no | First day wanted, YYYY-MM-DD, London time. Leave out to start now. |
 | `days` | integer | no | How many days, 1 to 9 (default 1). One day is hourly where available; more days come in 6-hour steps. |
 
 ## Check a London rent (`rent_check`)
