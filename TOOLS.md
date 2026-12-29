@@ -132,7 +132,7 @@ Use this when the user asks for halal restaurants, takeaways, caterers, butchers
 |---|---|---|---|
 | `near` | string | no | A London postcode, postcode district or neighbourhood, for example Whitechapel, E1 or E1 6AN. |
 | `kind` | string | no | eat (default), shop or any. One of: eat, shop, any. |
-| `name` | string | no | Optional name or part of it, for example Tayyab or Shahs Halal Food. Apostrophes are optional. |
+| `name` | string | no | Optional name or part of it, for example Sahara Grill or Shahs Halal Food. Apostrophes are optional. |
 | `radiusKm` | number | no | Search radius in km. Default 2, maximum 10. |
 | `limit` | integer | no | How many places to return. Default 10, maximum 25. |
 
