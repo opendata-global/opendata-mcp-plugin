@@ -161,7 +161,7 @@ Use this when the user asks if a London Tube, Elizabeth line, DLR, Overground or
 
 **Read.** Changes nothing. Live data, so the same call can give a different answer later.
 
-Use this when the user asks when the next train is, or for live departures at a London Tube, Elizabeth line, DLR, Overground or tram station. Returns live countdowns grouped by line and platform with destinations. Live TfL data, not a timetable. For National Rail trains (Southern, Thameslink, Southeastern and other operators, or stations outside London) use rail_departures.
+Use this when the user asks when the next train is, or for live departures at a London Tube, Elizabeth line, DLR, Overground or tram station. Returns live countdowns grouped by line and platform with destinations, after any TfL notice that the station is closed or exit only. Live TfL data, not a timetable. For National Rail trains (Southern, Thameslink, Southeastern and other operators, or stations outside London) use rail_departures.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
@@ -209,12 +209,12 @@ Use this when the user asks about step-free access, wheelchair access, lifts out
 
 **Read.** Changes nothing. Live data, so the same call can give a different answer later.
 
-Use this when the user asks about past problems on London Tube, Elizabeth line, DLR, Overground or tram lines: when a line was last disrupted, what happened on a past day, how often a line has delays, how long they last, or which line is most or least reliable. Also for how long a station's lift has been out or how often it breaks. Give line, or station for its lifts, or neither to compare every line. Answers come from opendata.global's own recording of TfL's status, checked every minute, and say when recording began: tell the user that. For what is happening now use line_status or lift_outages.
+Use this when the user asks about past problems on London Tube, Elizabeth line, DLR, Overground or tram lines: when a line was last disrupted, what happened on a past day, how often a line has delays, how long they last, or which line is most or least reliable. Also for when a station was closed or exit only, and for how long its lift has been out or how often it breaks. Give line, or station for its closures and lifts, or neither to compare every line. Answers come from opendata.global's own recording of TfL's status, checked every minute, and say when recording began: tell the user that. For what is happening now use line_status or lift_outages.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
 | `line` | string | no | Optional line name, for example Central, or several separated by commas. Leave out to compare all lines. |
-| `station` | string | no | Optional station name, for its lift outages, for example Green Park. |
+| `station` | string | no | Optional station name, for its closures and lift outages, for example Green Park. |
 | `date` | string | no | Optional past date YYYY-MM-DD, for what happened that day. |
 | `days` | integer | no | How far back to count. Default 28. One of: 7, 28, 90. |
 
