@@ -188,11 +188,11 @@ Use this when the user asks how to get from one place in London to another by pu
 
 **Read.** Changes nothing. Live data, so the same call can give a different answer later.
 
-Use this when the user asks how busy or crowded a London Tube station is, whether it is quiet, or the best time to travel to avoid crowds. Returns live busyness compared with the usual for this time, the usual morning and evening peaks, and the quietest and busiest times in the next 3 hours. Optional day (Mon to Sun) for the typical pattern on another day. Live TfL crowding data; Tube stations only.
+Use this when the user asks how busy or crowded a London Tube station is, whether it is quiet, or the best time to travel to avoid crowds. Returns live busyness compared with the usual for this time, the usual morning and evening peaks, and the quietest and busiest times in the next 3 hours. Leave station out for which major stations are busiest right now. Optional day (Mon to Sun) for the typical pattern on another day. Live TfL crowding data; Tube stations only.
 
 | Input | Type | Required | Meaning |
 |---|---|---|---|
-| `station` | string | yes | Station name, for example Bank or Oxford Circus. |
+| `station` | string | no | Station name, for example Bank or Oxford Circus. Leave out for the busiest stations now. |
 | `day` | string | no | Optional weekday, for example Fri, for the usual pattern that day. |
 
 ## Lift outages and step-free access (`lift_outages`)
