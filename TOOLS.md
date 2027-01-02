@@ -1,6 +1,6 @@
 # Tools
 
-The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 30 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
+The opendata.global MCP server at `https://mcp.opendata.global/mcp` has 31 tools. All of them are read-only: none books, buys, sends or stores anything for the user, and none is a sensitive write. No sign-in, key or scope is needed.
 
 - **Output:** a text answer with its sources and when the data was last updated. Most tools also return the same data in a structured form, and some show a board.
 - **Errors:** a tool that cannot answer returns `isError: true` with a sentence saying why. Try live data again after a short wait.
@@ -378,6 +378,19 @@ Use this when the user asks where in London they could afford to rent, especiall
 | `bedrooms` | string | yes | room: a room in a shared home. studio, or the number of bedrooms. One of: room, studio, 1, 2, 3, 4+. |
 | `workplace` | string | no | Where the commute goes to: a station, area or postcode, for example Bank, Canary Wharf or EC2A 4NE. |
 | `maxMinutes` | integer | no | The longest commute, door to door, in minutes: 10 to 120 (default 45). Only used with workplace. |
+
+## Prayer times in London and the UAE (`prayer_times`)
+
+**Read.** Changes nothing.
+
+Use this when the user asks for Muslim prayer times, the next prayer, or suhoor and iftar times in London or the United Arab Emirates. For example: when is Maghrib in London today, what time is Fajr in Dubai tomorrow, Ramadan timetable for Abu Dhabi, is there time to pray Asr before a 16:00 film. Gives Fajr, sunrise, Dhuhr, Asr, Maghrib and Isha, the next prayer, and when to stop eating for a fast; London also gets the later Hanafi Asr. With ramadan, gives the whole of the current or next Ramadan, with its expected start. The times are calculated, not copied from a mosque or authority, so they can differ by a few minutes: always pass on the note to follow the mosque's or official timetable, above all for fasting. It has no congregation (jamaah or iqamah) times and covers nowhere else.
+
+| Input | Type | Required | Meaning |
+|---|---|---|---|
+| `place` | string | yes | Use London for any area of London. UAE gives all its main towns side by side for one day. One of: London, UAE, Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, Fujairah, Al Ain. |
+| `date` | string | no | First day wanted, YYYY-MM-DD, at the place. Leave out for today. |
+| `days` | integer | no | How many days, 1 to 31 (default 1). |
+| `ramadan` | boolean | no | true for the whole of Ramadan: the one under way on date, or the next one. days is then ignored. |
 
 ## London data for 3D cities, games and simulations (`simulation_data`)
 

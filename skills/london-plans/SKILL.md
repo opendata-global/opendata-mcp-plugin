@@ -14,6 +14,7 @@ Several feeds, one endpoint. Each tool answers on its own; the value is in chain
 | Sport venues (Overture, OpenActive and others) | `search_sports_venues`, `sports_venue_details` | Gyms, studios, pools, courts near a place; booking system; website | Venue id (for `sports_sessions`), postcode |
 | Events (Skiddle) | `search_events` | Gigs, theatre, comedy, club nights, festivals, seasonal and family events: date, time, price, ticket link | Venue postcode, start |
 | Weather (MET Norway, CC BY 4.0) | `weather_forecast` | Rain, temperature, wind and cloud by the hour for the venue | Whether to change the slot, the day or how to travel |
+| Prayer times (calculated by opendata.global) | `prayer_times` | Each prayer, the next one, and Ramadan suhoor and iftar times, for London and the UAE | When to start, break or end the plan. Pass on its note to follow the mosque's timetable |
 | Halal food (FSA, Overture, Foursquare, OpenStreetMap) | `search_halal_places`, `halal_place_details` | Restaurants, takeaways and shops near a place, hygiene rating, why listed | Postcode |
 | Transport (TfL Open Data, live) | `plan_journey`, `line_status`, `next_arrivals`, `bike_availability` | Journeys with times and fares, disruption, live departures, bikes | Times to leave and arrive, stations used |
 | National Rail (National Rail, live) | `rail_departures`, `rail_service` | A station's next trains with platform, delays and cancellations; trains to one station and the fastest; every stop one train makes | Platform, live departure and arrival times |

@@ -2,7 +2,7 @@
 
 Open data for AI assistants, joined into one answer. London is the first region.
 
-Ask where a film is showing tonight, what's on this weekend, or for a gym, pool, class or halal restaurant near you, and get live journeys there and back. You can also check what renting costs in any part of London and find areas within your budget and commute, count UK companies by town and industry, and get the weather forecast for anywhere in London. For example: "I'm at Old Street, find me a film in Brixton tonight and the train home."
+Ask where a film is showing tonight, what's on this weekend, or for a gym, pool, class or halal restaurant near you, and get live journeys there and back. You can also check what renting costs in any part of London and find areas within your budget and commute, count UK companies by town and industry, get the weather forecast for anywhere in London, and see prayer times and Ramadan timetables for London and the UAE. For example: "I'm at Old Street, find me a film in Brixton tonight and the train home."
 
 ## What it includes
 
@@ -18,9 +18,10 @@ There is nothing to configure. [TOOLS.md](TOOLS.md) describes every tool and its
 
 ## Good to know
 
-- It covers London only for now, except National Rail departures, which cover every station in Great Britain, and company counts, which cover the whole UK.
+- It covers London only for now, except National Rail departures, which cover every station in Great Britain, company counts, which cover the whole UK, and prayer times, which also cover the UAE.
 - Company counts are totals and never name a company. They cover companies still on the register, by the town of the registered office.
 - Rents are official figures for areas, from the Office for National Statistics. They are not homes to let.
+- Prayer times are calculated by opendata.global, not copied from a mosque or authority. Follow your mosque's or the official timetable, above all for fasting.
 - Weather is a forecast from MET Norway. It does not include official severe weather warnings.
 - It does not sell tickets or take bookings. Answers link to the venue's or ticket seller's own page.
 - Halal listings come from open data and are not certification.
